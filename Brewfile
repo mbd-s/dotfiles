@@ -151,7 +151,9 @@ if File.exist?('.home')
   cask 'discord' # Voice and text chat software
   cask 'handbrake-app' # Open-source video transcoder
   cask 'nordvpn' # VPN client for secure internet access and private browsing
+  cask 'raspberry-pi-imager' # Imaging utility to install operating systems to a microSD card
   cask 'signal' # Instant messaging application focusing on security
+  cask 'tailscale-app' # Mesh VPN based on WireGuard
   cask 'telegram' # Messaging app with a focus on speed and security
   cask 'viber' # Calling and messaging application focusing on security
   cask 'vlc' # Multimedia player
