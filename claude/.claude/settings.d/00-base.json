@@ -93,7 +93,10 @@
       "Bash(find * -ok*)",
       "Bash(find * -fprint*)",
       "Bash(git push -f:*)",
-      "Bash(terraform destroy*)"
+      "Bash(terraform destroy*)",
+      "Bash(terraform * destroy*)",
+      "Bash(tofu destroy*)",
+      "Bash(tofu * destroy*)"
     ],
     "additionalDirectories": [
       "~/dotfiles",
