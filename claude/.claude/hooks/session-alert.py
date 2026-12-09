@@ -35,6 +35,25 @@ def session_tty():
     return None
 
 
+def session_name(transcript_path):
+    """Return the session's /rename title, else its generated title, else None.
+
+    Hook input carries no session name, so this reads the transcript, which
+    records a "custom-title" entry for /rename and "ai-title" entries for the
+    generated title. The latest entry of each kind wins.
+    """
+    custom = generated = None
+    with open(transcript_path, "rb") as fh:
+        for line in fh:
+            if b'"custom-title"' in line or b'"ai-title"' in line:
+                entry = json.loads(line)
+                if entry.get("type") == "custom-title":
+                    custom = entry.get("customTitle") or custom
+                elif entry.get("type") == "ai-title":
+                    generated = entry.get("aiTitle") or generated
+    return custom or generated
+
+
 def alert(event):
     """Return (dot, state, detail) for an event that warrants an alert, else None."""
     name = event.get("hook_event_name")
@@ -66,13 +85,20 @@ def main():
         return
     dot, state, detail = found
     project = os.path.basename(event.get("cwd") or "") or "Claude"
-    title = "%s %s: %s" % (dot, project, state)
+    try:
+        name = session_name(event["transcript_path"])
+    except Exception:
+        name = None
+    title = "%s %s: %s" % (dot, name or project, state)
+    fields = [("title", title), ("message", detail[:200] or " ")]
+    if name:
+        fields.append(("subtitle", project))
     tty = session_tty()
     if tty:
         # OSC 1337 Notification sets the title; plain OSC 9 lets iTerm2 pick one.
         with open(tty, "w") as fh:
-            fh.write("\x1b]1337;Notification=title=%s;message=%s\a"
-                     % (b64(title), b64(detail[:200] or " ")))
+            fh.write("\x1b]1337;Notification=%s\a"
+                     % ";".join("%s=%s" % (k, b64(v)) for k, v in fields))
 
 
 if __name__ == "__main__":
