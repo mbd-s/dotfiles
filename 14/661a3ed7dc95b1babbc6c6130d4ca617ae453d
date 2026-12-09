@@ -1,0 +1,19 @@
+claude/.claude/hooks/session-alert.py
+  s_992b7da9c881b6::t_37d2c662d57454 38-56,88-95,100-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "14661a3ed7dc95b1babbc6c6130d4ca617ae453d",
+  "prompts": {},
+  "sessions": {
+    "s_992b7da9c881b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c9770bc7-b776-4d5c-92a0-9ab2b4628119",
+        "model": "unknown"
+      },
+      "human_author": "Michael Silverberg <13588399+mbd-s@users.noreply.github.com>"
+    }
+  }
+}
