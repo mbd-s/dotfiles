@@ -111,6 +111,10 @@
           {
             "command": "[ -x \"$HOME/.config/iterm2/cc-status\" ] && \"$HOME/.config/iterm2/cc-status\" || true",
             "type": "command"
+          },
+          {
+            "command": "[ -x \"$HOME/.claude/hooks/session-alert.py\" ] && \"$HOME/.claude/hooks/session-alert.py\" || true",
+            "type": "command"
           }
         ]
       }
@@ -196,6 +200,10 @@
           {
             "command": "[ -x \"$HOME/.config/iterm2/cc-status\" ] && \"$HOME/.config/iterm2/cc-status\" || true",
             "type": "command"
+          },
+          {
+            "command": "[ -x \"$HOME/.claude/hooks/session-alert.py\" ] && \"$HOME/.claude/hooks/session-alert.py\" || true",
+            "type": "command"
           }
         ]
       }
@@ -205,6 +213,10 @@
         "hooks": [
           {
             "command": "[ -x \"$HOME/.config/iterm2/cc-status\" ] && \"$HOME/.config/iterm2/cc-status\" || true",
+            "type": "command"
+          },
+          {
+            "command": "[ -x \"$HOME/.claude/hooks/session-alert.py\" ] && \"$HOME/.claude/hooks/session-alert.py\" || true",
             "type": "command"
           }
         ]
@@ -230,5 +242,6 @@
         ]
       }
     ]
-  }
+  },
+  "preferredNotifChannel": "notifications_disabled"
 }
