@@ -118,8 +118,6 @@ def main():
         name = None
     title = "%s %s: %s" % (dot, name or project, state)
     fields = [("title", title), ("message", detail[:200] or " ")]
-    if name:
-        fields.append(("subtitle", project))
     tty = session_tty()
     if tty:
         # OSC 1337 Notification sets the title; plain OSC 9 lets iTerm2 pick one.
