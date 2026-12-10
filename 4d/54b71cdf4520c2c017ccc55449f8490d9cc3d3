@@ -1,0 +1,14 @@
+claude/.claude/hooks/session-alert.py
+  h_3c0786aa83d42b 9-10,78-103,111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4d54b71cdf4520c2c017ccc55449f8490d9cc3d3",
+  "prompts": {},
+  "humans": {
+    "h_3c0786aa83d42b": {
+      "author": "Michael Silverberg <13588399+mbd-s@users.noreply.github.com>"
+    }
+  }
+}
