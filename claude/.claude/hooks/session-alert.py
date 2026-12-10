@@ -6,7 +6,8 @@ terminal when a Claude session is done, failed, or needs the user.
 won't resume on its own. "Needs input" is a permission prompt (which includes
 Claude asking the user a question), an MCP form, or an agent's question. The
 alert is an escape sequence written to the session's terminal, so iTerm2
-posts it and a click opens that tab.
+posts it and a click opens that tab. No alert is sent when the session's pane
+is the one in front, since the user can already see it.
 Claude Code's own alerts are off (preferredNotifChannel), so this is the only
 source. Any failure exits quietly: an alert is never worth blocking a session.
 """
@@ -74,6 +75,32 @@ def alert(event):
     return None
 
 
+def pane_in_front():
+    """Return True when iTerm2 is the frontmost app and this session's pane is
+    its current pane.
+
+    Fails open: any missing ID, error, or timeout returns False, so the alert
+    goes out.
+    """
+    pane = os.environ.get("ITERM_SESSION_ID", "").partition(":")[2]
+    if not pane:
+        return False
+    try:
+        front = subprocess.run(["lsappinfo", "front"], capture_output=True,
+                               text=True, timeout=1).stdout.strip()
+        info = subprocess.run(["lsappinfo", "info", "-only", "bundleid", front],
+                              capture_output=True, text=True, timeout=1).stdout
+        if "com.googlecode.iterm2" not in info:
+            return False
+        out = subprocess.run(
+            ["osascript", "-e", 'tell application "iTerm2" to get unique id'
+             " of current session of current window"],
+            capture_output=True, text=True, timeout=1)
+        return out.returncode == 0 and out.stdout.strip() == pane
+    except Exception:
+        return False
+
+
 def b64(text):
     return base64.b64encode(text.encode()).decode()
 
@@ -81,7 +108,7 @@ def b64(text):
 def main():
     event = json.load(sys.stdin)
     found = alert(event)
-    if not found:
+    if not found or pane_in_front():
         return
     dot, state, detail = found
     project = os.path.basename(event.get("cwd") or "") or "Claude"
