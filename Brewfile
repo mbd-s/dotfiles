@@ -82,7 +82,7 @@ brew 'mise' # Polyglot runtime manager (asdf rust clone)
 brew 'nmap' # Port scanning utility for large networks
 brew 'opa' # Open source, general-purpose policy engine
 brew 'opentofu' # Drop-in replacement for Terraform. Infrastructure as Code Tool
-brew 'oven-sh/bun/bun' # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
+brew 'bun' # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew 'pkg-config' # Manage compile and link flags for libraries
 brew 'postgresql@15' # Object-relational database system
 brew 'prettier' # Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
