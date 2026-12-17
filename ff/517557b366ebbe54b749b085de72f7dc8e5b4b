@@ -1,0 +1,19 @@
+Brewfile
+  s_4cf2d85a9e0687::t_036a4a04082713 85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ff517557b366ebbe54b749b085de72f7dc8e5b4b",
+  "prompts": {},
+  "sessions": {
+    "s_4cf2d85a9e0687": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4c73f681-6a45-45d2-86e3-36d48bc1fbf6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Michael Silverberg <13588399+mbd-s@users.noreply.github.com>"
+    }
+  }
+}
