@@ -1,0 +1,19 @@
+Brewfile
+  s_12f130af580b3f::t_f22814207c9464 85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9f80523c94a3f3dca1d55d1825c1dc30fec7614a",
+  "prompts": {},
+  "sessions": {
+    "s_12f130af580b3f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2128f02f-969a-435d-b865-a783e62f1a52",
+        "model": "unknown"
+      },
+      "human_author": "Michael Silverberg <13588399+mbd-s@users.noreply.github.com>"
+    }
+  }
+}
