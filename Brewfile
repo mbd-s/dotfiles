@@ -82,6 +82,7 @@ brew 'mise' # Polyglot runtime manager (asdf rust clone)
 brew 'nmap' # Port scanning utility for large networks
 brew 'opa' # Open source, general-purpose policy engine
 brew 'opentofu' # Drop-in replacement for Terraform. Infrastructure as Code Tool
+brew 'orcasecurity/orca-cli/orca-cli' # Orca Security CLI
 brew 'bun' # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew 'pkg-config' # Manage compile and link flags for libraries
 brew 'postgresql@15' # Object-relational database system
